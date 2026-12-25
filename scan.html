@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan your soil | Soil Health Analyzer</title>
+<meta name="description" content="Upload or take a soil photo and get an estimated reading.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='8' rx='3' fill='%23f2b632'/%3E%3Crect y='11' width='30' height='8' rx='3' fill='%2317613c'/%3E%3Cpath d='M0 22h30a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z' fill='%2317613c'/%3E%3C/svg%3E">
+<link rel="preload" href="https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="modulepreload" href="/assets/js/readings.js">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="container">
+    <a class="brand" href="/"><svg viewBox="0 0 30 30" aria-hidden="true"><rect class="top" width="30" height="8" rx="3"/><rect class="layer" y="11" width="30" height="8" rx="3"/><path class="layer" d="M0 22h30a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z"/></svg>Soil Analyzer</a>
+    <nav aria-label="Main">
+      <a href="/scan" aria-current="page">Scan</a>
+      <a href="/history">History</a>
+      <a href="/tips">Tips</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="container screen">
+  <div id="pick">
+    <div class="screen__head"><h1>Scan your soil</h1></div>
+    <div class="bench">
+      <div>
+        <div class="drop" id="drop">
+          <div id="prompt">
+            <h2>Drop a soil photo here</h2>
+            <p>JPG, PNG or WebP</p>
+            <div class="actions">
+              <button class="btn btn--primary" id="choose" type="button">Choose a photo</button>
+              <button class="btn" id="camera" type="button">Use the camera</button>
+            </div>
+          </div>
+          <img id="preview" alt="Your soil photo" hidden>
+          <div class="scan" id="scan" hidden></div>
+        </div>
+        <input id="file" type="file" accept="image/*" hidden>
+        <input id="capture" type="file" accept="image/*" capture="environment" hidden>
+        <p class="note" id="error" role="alert" hidden></p>
+        <div class="under" id="ready" hidden>
+          <p id="status" role="status"></p>
+          <div class="actions">
+            <button class="btn" id="change" type="button">Change photo</button>
+            <button class="btn btn--primary" id="run" type="button">Start the scan</button>
+          </div>
+        </div>
+      </div>
+      <aside class="panel">
+        <ul class="ruled">
+          <li><h3>Use daylight</h3><p>Bright shade is best. Flash changes the colour.</p></li>
+          <li><h3>Hold it 30 cm away</h3><p>Fill the frame with soil and keep it sharp.</p></li>
+          <li><h3>Add a coin or pen</h3><p>It shows how big the clumps are.</p></li>
+        </ul>
+        <p class="quiet">Your photo goes to Google’s Gemini API for analysis. On its free tier, Google may use it to improve its products. Readings are saved only in this browser.</p>
+      </aside>
+    </div>
+  </div>
+  <div id="result" hidden></div>
+</div>
+<dialog id="webcam" aria-labelledby="webcam-title">
+  <h2 id="webcam-title">Take a photo</h2>
+  <video id="video" autoplay playsinline muted></video>
+  <div class="actions">
+    <button class="btn btn--primary" id="snap" type="button">Take photo</button>
+    <button class="btn" id="webcam-close" type="button">Cancel</button>
+  </div>
+</dialog>
+<noscript><p class="container">The analyzer needs JavaScript.</p></noscript>
+</main>
+<footer class="foot">
+  <div class="container">
+    <p>Soil Health Analyzer</p>
+    <p>Readings are AI estimates from a photo, not lab results.</p>
+  </div>
+</footer>
+<nav class="tabs" aria-label="Tabs">
+  <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="/scan" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan</a>
+  <a href="/history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+  <a href="/tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.500h-5c0-.5-.4-1-1-1.500z"/></svg>Tips</a>
+</nav>
+<script type="module" src="/assets/js/scan.js"></script>
+</body>
+</html>

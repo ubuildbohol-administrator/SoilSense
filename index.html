@@ -1,153 +1,169 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Soil Health Analyzer | AI-Powered Agriculture</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script src="assets/js/tailwind.config.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link href="assets/css/shared.css" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soil Health Analyzer</title>
+<meta name="description" content="Photograph your soil and get an estimated pH, nutrient levels and crops to try.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='8' rx='3' fill='%23f2b632'/%3E%3Crect y='11' width='30' height='8' rx='3' fill='%2317613c'/%3E%3Cpath d='M0 22h30a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z' fill='%2317613c'/%3E%3C/svg%3E">
+<link rel="preload" href="https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/landing.css">
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
-<body class="bg-background text-on-background font-body-md">
-
-<header class="fixed top-0 z-50 w-full bg-surface dark:bg-background shadow-sm">
-    <nav class="flex justify-between items-center w-full px-container-margin py-4 max-w-7xl mx-auto">
-        <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary text-[32px]">potted_plant</span>
-            <span class="text-headline-md font-headline-md text-primary dark:text-primary-fixed">Soil Analyzer</span>
-        </div>
-        <div class="hidden md:flex items-center gap-8">
-            <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md transition-colors duration-200" href="index.html">Home</a>
-            <a class="text-on-surface-variant dark:text-outline-variant hover:text-primary font-body-md text-body-md transition-colors duration-200" href="analyzer.html">Analysis</a>
-            <a class="text-on-surface-variant dark:text-outline-variant hover:text-primary font-body-md text-body-md transition-colors duration-200" href="tips.html">Tips</a>
-            <a class="text-on-surface-variant dark:text-outline-variant hover:text-primary font-body-md text-body-md transition-colors duration-200" href="history.html">History</a>
-        </div>
-        <div class="flex items-center gap-4">
-            <div class="hidden sm:flex items-center gap-2">
-                <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
-                <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">account_circle</span>
-            </div>
-            <a href="analyzer.html" class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md active:scale-95 transition-all shadow-md hover:bg-on-primary-container">Upload Soil</a>
-        </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="container">
+    <a class="brand" href="/"><svg viewBox="0 0 30 30" aria-hidden="true"><rect class="top" width="30" height="8" rx="3"/><rect class="layer" y="11" width="30" height="8" rx="3"/><path class="layer" d="M0 22h30a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z"/></svg>Soil Analyzer</a>
+    <nav aria-label="Main">
+      <a href="/scan">Scan</a>
+      <a href="/history">History</a>
+      <a href="/tips">Tips</a>
     </nav>
+    <a class="btn btn--primary" href="/scan">Scan your soil</a>
+  </div>
 </header>
+<main id="main">
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <h1>Scan your soil. Know what to grow.</h1>
+      <p class="lead">One photo gives you estimated pH, nutrients and crops to try.</p>
+      <div class="actions">
+        <a class="btn btn--xl btn--primary" id="hero-cta" href="/scan">Scan your soil</a>
+        <a class="btn btn--xl" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div class="finder">
+        <canvas width="560" height="340" aria-hidden="true"></canvas>
+        <span class="finder__line" aria-hidden="true"></span>
+        <p class="finder__name"><strong id="demo-name">Loam</strong> <span id="demo-crop">Try tomato</span></p>
+      </div>
+      <dl class="blocks">
+        <div class="block"><dt>pH</dt><dd>6.4</dd></div>
+        <div class="block"><dt>Nitrogen</dt><dd>58%</dd></div>
+        <div class="block"><dt>Phosphorus</dt><dd>46%</dd></div>
+        <div class="block"><dt>Potassium</dt><dd>62%</dd></div>
+      </dl>
+      <fieldset class="pick">
+        <legend>Example soils. Pick one to scan it.</legend>
+        <span><input type="radio" name="soil" id="soil-Loam" value="Loam" checked><label for="soil-Loam">Loam</label></span>
+        <span><input type="radio" name="soil" id="soil-Clay" value="Clay"><label for="soil-Clay">Clay</label></span>
+        <span><input type="radio" name="soil" id="soil-Sand" value="Sand"><label for="soil-Sand">Sand</label></span>
+        <span><input type="radio" name="soil" id="soil-Peat" value="Peat"><label for="soil-Peat">Peat</label></span>
+      </fieldset>
+      <p class="visually-hidden" id="demo-live" role="status"></p>
+    </div>
+  </div>
+  <div class="grass" aria-hidden="true"></div>
+</section>
 
-<main class="pt-20">
-    <section class="relative min-h-[819px] flex items-center overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCweyE9Mzvdr4K0avEUWHvsmVRaRGwuymY51CiC1K5GhqqqvVgGwE40QA7s-i__cK7rBXvDvdDH-N7rQj4dpQExcBxZL79Jusk2W5I_7Hq79Hi7J5DCEv_L_JPNLBzB0QECltZE4Zm-02XEw71jKhSRkKQ4QvAoH5cSlWtE-wUIHEAgLSG9DyHZCeJwL5DwiR-Yd-_AOkCDX9yIhux8A_v4tkq42f3_yG6JVDjY062DbM5OrIcUEHTJtqJLb4uRc-u1xW3DzLktKm0" alt="A wide-angle landscape shot of rolling verdant farmland under a bright morning sun."/>
-            <div class="absolute inset-0 hero-gradient"></div>
-        </div>
-        <div class="relative z-10 max-w-7xl mx-auto px-container-margin py-section-gap w-full">
-            <div class="max-w-2xl">
-                <h1 class="font-headline-lg text-headline-lg text-on-background mb-4 leading-tight lg:text-6xl">Analyze Your Soil <span class="text-primary">Instantly</span> Using AI</h1>
-                <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg">Upload a soil image and get pH level, nutrient insights, and crop recommendations. Empowering farmers with scientific clarity from the palm of their hand.</p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="analyzer.html" class="bg-primary-container text-on-primary-container px-10 py-4 rounded-xl font-headline-md text-headline-md shadow-lg hover:shadow-xl active:scale-95 transition-all flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined">upload_file</span>Analyze Soil Now
-                    </a>
-                    <button class="bg-surface-container-highest text-on-surface-variant px-10 py-4 rounded-xl font-label-md text-label-md active:scale-95 transition-all flex items-center justify-center">View Sample Report</button>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="layer layer--top" id="how" data-depth="0">
+  <div class="container">
+    <div class="layer__head">
+      <h2>Three steps, no lab coat</h2>
+      <p class="depth">Topsoil</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <canvas width="420" height="240" id="patch" aria-hidden="true"></canvas>
+        <h3>1. Clear a patch</h3>
+        <p>Brush away leaves and grass until you see bare soil.</p>
+      </li>
+      <li>
+        <div class="steps__art steps__art--snap" aria-hidden="true"><svg viewBox="0 0 120 90"><rect x="8" y="20" width="104" height="64" rx="14"/><path d="M40 20l8-12h24l8 12z"/><circle class="lens" cx="60" cy="52" r="22"/><circle class="glass" cx="60" cy="52" r="12"/></svg></div>
+        <h3>2. Take a photo</h3>
+        <p>Use daylight, about 30 cm away. A phone camera is fine.</p>
+      </li>
+      <li>
+        <div class="steps__art steps__art--read" aria-hidden="true"><i style="--v:58"></i><i style="--v:34"></i><i style="--v:72"></i></div>
+        <h3>3. Read the result</h3>
+        <p>See the estimate, what to plant and what to fix first.</p>
+      </li>
+    </ol>
+  </div>
+  <svg class="worm" viewBox="0 0 1200 90" aria-hidden="true"><path d="M-160 50C-60 10 20 90 120 50S300 10 400 50 580 90 680 50 860 10 960 50 1140 90 1240 50"/></svg>
+</section>
 
-    <section class="py-section-gap px-container-margin max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-surface-variant/30 flex flex-col justify-between overflow-hidden relative group">
-                <div class="relative z-10">
-                    <span class="inline-block p-3 bg-secondary-container text-on-secondary-container rounded-2xl mb-6"><span class="material-symbols-outlined">science</span></span>
-                    <h3 class="font-headline-md text-headline-md mb-3 text-on-background">Advanced AI Soil Mapping</h3>
-                    <p class="text-on-surface-variant font-body-md max-w-md">Our neural networks analyze the visual spectrum of your soil to identify nutrient deficiencies and moisture retention patterns with 94% accuracy.</p>
-                </div>
-                <div class="mt-8 relative h-64">
-                    <img class="w-full h-full object-cover rounded-t-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1h6ScXnN1nr8y5u1nrErxeVHgjoIPnm_ylrEbs0uj92GADNT2GG0X35b-DuuDM3cVprv6v5AClcXFQPwx0rKAuQH8PXer0qT9rTc4rhpoHFZ8pxvIUKmXI6VYsjWwYCSc-H5TZuiL65AOEEMxnlPjYU0tyFFZ4dP01SfFs567Vah7N9gYbKSb0HyW0lHSZjr9Wr4TeWbHmr859KL-aSD-GBUS8cS1fQX0BIk6c3iWHUaOPXbWC3yjG4m4keMQQ05Dpds_FmeEQvo" alt="A macro photograph of rich, dark loam soil held in a pair of weathered, expert hands."/>
-                </div>
-            </div>
-            <div class="bg-primary text-on-primary p-12 rounded-3xl flex flex-col justify-center items-center text-center">
-                <span class="material-symbols-outlined text-6xl mb-6">bolt</span>
-                <h3 class="font-headline-md text-headline-md mb-2">Real-time Insights</h3>
-                <p class="font-label-md opacity-90">Get results in under 30 seconds. No lab mail-ins, no waiting weeks for reports.</p>
-            </div>
-            <div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/20">
-                <span class="material-symbols-outlined text-tertiary mb-4">agriculture</span>
-                <h4 class="font-label-md text-label-md mb-2 text-on-background uppercase tracking-wider">Crop Advice</h4>
-                <p class="text-on-surface-variant font-body-md">Personalized recommendations for what to plant next based on current soil health.</p>
-            </div>
-            <div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/20">
-                <span class="material-symbols-outlined text-secondary mb-4">water_drop</span>
-                <h4 class="font-label-md text-label-md mb-2 text-on-background uppercase tracking-wider">pH Balance</h4>
-                <p class="text-on-surface-variant font-body-md">Precise acidity and alkalinity measurements to optimize fertilizer application.</p>
-            </div>
-            <div class="bg-surface-container-low p-8 rounded-3xl border border-outline-variant/20">
-                <span class="material-symbols-outlined text-primary mb-4">history</span>
-                <h4 class="font-label-md text-label-md mb-2 text-on-background uppercase tracking-wider">Trend Tracking</h4>
-                <p class="text-on-surface-variant font-body-md">Monitor how your soil improves over seasons with our historical dashboard.</p>
-            </div>
-        </div>
-    </section>
+<section class="layer layer--sub" data-depth="20">
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V34C140 8 260 52 420 34S700 6 860 30s230 26 340 4v26z"/></svg>
+  <div class="container">
+    <div class="layer__head">
+      <h2>Slide the pH and see what grows</h2>
+      <p class="depth">Subsoil</p>
+    </div>
+    <div class="ph">
+      <div class="ph__control">
+        <label for="ph">Soil pH</label>
+        <output for="ph" id="ph-value">6.2</output>
+        <input id="ph" type="range" min="4" max="8.5" step="0.1" value="6.2" aria-describedby="ph-count">
+        <div class="ph__ends" aria-hidden="true"><span>4.0 acidic</span><span>8.5 alkaline</span></div>
+        <p id="ph-count" role="status">9 of these 10 crops suit pH 6.2.</p>
+      </div>
+      <ul class="crops" id="crops">
+        <li data-min="4.5" data-max="6"><strong>Pineapple</strong><span>4.5 to 6.0</span></li>
+        <li data-min="4.5" data-max="7" class="is-on"><strong>Cassava</strong><span>4.5 to 7.0</span></li>
+        <li data-min="5" data-max="6.5" class="is-on"><strong>Sweet potato</strong><span>5.0 to 6.5</span></li>
+        <li data-min="5" data-max="6.5" class="is-on"><strong>Rice</strong><span>5.0 to 6.5</span></li>
+        <li data-min="5.5" data-max="6.8" class="is-on"><strong>Eggplant</strong><span>5.5 to 6.8</span></li>
+        <li data-min="5.8" data-max="7" class="is-on"><strong>Corn</strong><span>5.8 to 7.0</span></li>
+        <li data-min="5.9" data-max="7" class="is-on"><strong>Peanut</strong><span>5.9 to 7.0</span></li>
+        <li data-min="6" data-max="6.8" class="is-on"><strong>Tomato</strong><span>6.0 to 6.8</span></li>
+        <li data-min="6" data-max="7" class="is-on"><strong>Okra</strong><span>6.0 to 7.0</span></li>
+        <li data-min="6" data-max="7.5" class="is-on"><strong>Cabbage</strong><span>6.0 to 7.5</span></li>
+      </ul>
+    </div>
+    <p class="layer__note">Rough preferred ranges. Varieties differ, so check with your local agriculture office before a big planting.</p>
+  </div>
+</section>
 
-    <section class="py-section-gap bg-surface-container-high/30">
-        <div class="max-w-7xl mx-auto px-container-margin flex flex-col lg:flex-row items-center gap-16">
-            <div class="lg:w-1/2 order-2 lg:order-1">
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="aspect-square rounded-2xl overflow-hidden bg-white p-4 shadow-sm">
-                        <img class="w-full h-full object-cover rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiwWcvJJLbhdldPTeWRb5wgSshdRKBfQY6FdY2IDJ3yLSPGqKjIh5Z_RhT2-z5M3ZoVm38E2QoAcxw434T0SLusMkBsqN1qjDk9clRYfADVJJbS9Qqbz1etoB5qiTCzK8SSV8P1DQ4EdbUL7cx0qJsS8H70wIXj-nBDm-58dOneWXB8gUHM__59RnyQxEcgHN2Ws9-cvXBeGl1RWaX3PllHMVfrFZQtNFywOiZ72u-5BnZfWM3D7C2MX2bOnGyKvAPlJLIOxDPoDo" alt="A clean, laboratory setting where a scientist is inspecting a soil sample."/>
-                    </div>
-                    <div class="aspect-square rounded-2xl overflow-hidden mt-8 bg-white p-4 shadow-sm">
-                        <img class="w-full h-full object-cover rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQwU80zPaarMKWYrUaYRF4H57cY5KLO_l8Vb4N72qWI9QdGsVpfft-FDoJlAGNluo6y3D-45awr2xKCDxK3aR4IeYLlbKOhhNoQOMY0B6rAlox7E_8tA5e8OQtc-oQTDYEB4ihLpEjfRm9aLp8A4Gd7gA6Uik1UYVjtaj66NjoWTfSFduDwJXRxsur-enCbIVAmJ6Ouoi46JLQN6kGbIXn772sIAf5kl0USz7Jw1X7NP9bhch96wSLXAivYEQFAxGX5_aYprTDCrA" alt="Close-up of a digital tablet displaying complex soil data charts and nutrient levels."/>
-                    </div>
-                </div>
-            </div>
-            <div class="lg:w-1/2 order-1 lg:order-2">
-                <span class="text-primary font-label-md text-label-md uppercase tracking-widest mb-4 block">The Science Behind the App</span>
-                <h2 class="font-headline-lg text-headline-lg text-on-background mb-6">Rooted in Data, Grown with Intelligence</h2>
-                <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Our AI process simplifies the complex world of soil science. By processing thousands of data points from a single image, we provide insights that used to take weeks in a laboratory.</p>
-                <ul class="space-y-6">
-                    <li class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center"><span class="font-headline-md">1</span></div>
-                        <div><h4 class="font-label-md text-on-background">Visual Decomposition</h4><p class="text-on-surface-variant">Our AI breaks down soil color, texture, and particulate matter to determine mineral density.</p></div>
-                    </li>
-                    <li class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center"><span class="font-headline-md">2</span></div>
-                        <div><h4 class="font-label-md text-on-background">Geographical Layering</h4><p class="text-on-surface-variant">We cross-reference your photo with local climate and geological data for higher precision.</p></div>
-                    </li>
-                    <li class="flex gap-4">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center"><span class="font-headline-md">3</span></div>
-                        <div><h4 class="font-label-md text-on-background">Actionable Output</h4><p class="text-on-surface-variant">Instead of raw numbers, you get clear steps to improve your soil health immediately.</p></div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
+<section class="layer layer--rock" data-depth="60">
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V20C120 44 280 4 440 26s250 30 400 6 240-20 360 8v20z"/></svg>
+  <div class="container">
+    <div class="layer__head">
+      <h2>What a photo can tell you</h2>
+      <p class="depth">Weathered rock</p>
+    </div>
+    <div class="versus">
+      <div class="versus__photo">
+        <h3>Scan a photo to</h3>
+        <ul><li>Get a first idea of a new plot</li><li>Pick crops worth trying</li><li>Watch compost change the soil over seasons</li></ul>
+      </div>
+      <div class="versus__lab">
+        <h3>Use a lab test to</h3>
+        <ul><li>Work out a lime or fertilizer dose</li><li>Check for contamination</li><li>Get exact pH and nutrient numbers</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="py-24 px-container-margin text-center">
-        <div class="max-w-3xl mx-auto bg-surface-container-lowest p-12 rounded-[40px] shadow-sm border border-surface-variant/20">
-            <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Start Growing Smarter Today</h2>
-            <p class="font-body-lg text-body-lg text-on-surface-variant mb-10">Join over 10,000 farmers using AI to increase their crop yield by up to 25%.</p>
-            <a href="analyzer.html" class="inline-block bg-primary text-on-primary px-12 py-5 rounded-2xl font-headline-md text-headline-md hover:shadow-lg active:scale-95 transition-all">Start Soil Analysis</a>
-        </div>
-    </section>
+<section class="layer layer--bed" data-depth="100">
+  <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30l90-16 120 24 150-30 130 26 170-20 110 18 160-28 140 30 130-14v40z"/></svg>
+  <div class="container bed">
+    <h2>You’ve hit bedrock. Time to scan.</h2>
+    <a class="btn btn--xl btn--primary" id="end-cta" href="/scan">Scan your soil</a>
+    <p>Free, with no account. Your readings stay in your browser.</p>
+  </div>
+</section>
 </main>
-
-<footer class="w-full py-section-gap px-container-margin flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-high dark:bg-surface-container-lowest text-secondary dark:text-secondary-fixed">
-    <div class="flex flex-col gap-2">
-        <span class="text-label-md font-label-md text-tertiary">Soil Health Analyzer</span>
-        <p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 Soil Health Analyzer. Rooted in Science.</p>
-    </div>
-    <div class="flex flex-wrap justify-center gap-6 font-label-sm text-label-sm">
-        <a class="text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all duration-300" href="#">Privacy Policy</a>
-        <a class="text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all duration-300" href="#">Terms of Service</a>
-        <a class="text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all duration-300" href="#">Contact Us</a>
-        <a class="text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all duration-300" href="#">Documentation</a>
-    </div>
-    <div class="flex gap-4">
-        <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">language</span>
-        <span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">help_outline</span>
-    </div>
+<footer class="foot">
+  <div class="container">
+    <p>Soil Health Analyzer</p>
+    <p>Readings are AI estimates from a photo, not lab results.</p>
+  </div>
 </footer>
-
+<nav class="tabs" aria-label="Tabs">
+  <a href="/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="/scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>Scan</a>
+  <a href="/history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a>
+  <a href="/tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1-1 1.500h-5c0-.5-.4-1-1-1.500z"/></svg>Tips</a>
+</nav>
+<div class="digger" id="digger" hidden>
+  <span aria-hidden="true"><b id="digger-depth">0</b> cm down</span>
+  <a class="btn btn--primary" href="/scan">Scan your soil</a>
+</div>
+<script type="module" src="/assets/js/landing.js"></script>
 </body>
 </html>
