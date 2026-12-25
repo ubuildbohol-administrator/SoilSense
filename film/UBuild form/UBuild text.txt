@@ -1,0 +1,68 @@
+STEP 1: BASICS
+
+Title
+SoilSense
+
+Short description
+Take one photo of your soil and get an AI estimate of its type, pH and nutrients, with crops to try and what to do next. Free, with no account.
+
+Full description
+## The problem
+Many people plant first and find out later that the soil did not suit the crop. A laboratory soil test takes time and money, so home growers and students often skip it.
+
+## What SoilSense does
+SoilSense gives you a first look from a single photo.
+
+1. **Take or upload a photo.** The page shows how to get a good one: daylight, about 30 cm away, with a coin or pen for scale.
+2. **AI reads it.** You get the soil type, a health score, and estimates of pH, nitrogen, phosphorus and potassium.
+3. **See what to grow.** It lists crops to try and how well each one matches.
+4. **Know what to do next.** It gives simple steps to improve the soil.
+
+## It also helps you follow your soil
+- **History:** every reading is saved with its photo and score, so you can compare them over time.
+- **Notes:** add your own notes to a reading.
+- **pH guide:** move a slider on the home page to see which crops suit each pH.
+- **Tips:** short advice on caring for your soil.
+
+## Your readings stay with you
+There is no account and no database. Your history is saved only in your own browser, on your own device. The photo is sent to Google's Gemini API to be read, and on its free tier Google may use photos to improve its products.
+
+## Please note
+Results are AI estimates from a photo, not lab results. For big decisions, get a proper soil test.
+
+## How it is built
+HTML, CSS and JavaScript, with one small server function on Vercel that talks to Gemini. If one AI model is slow or busy, it tries another.
+
+The readings in the pictures and the film are examples.
+
+[Try SoilSense](https://soilsense-three.vercel.app)
+
+Category: Web Application
+Status: Published or Deployed
+Type: Individual (choose Team if others built it with you)
+Main department: yours
+
+
+STEP 2: DETAILS AND LINKS
+
+Started / Completed: fill in your own dates, or leave them empty
+Academic year: 2026-2027
+Tags (8 is the most UBuild takes): JavaScript, AI, Gemini, Soil, Agriculture, Gardening, Vercel, Web App
+Website or live demo: https://soilsense-three.vercel.app
+Source code: leave empty (your GitHub repo is private, so visitors could not open it)
+YouTube video: paste your video link here
+
+
+STEP 3: PICTURES (upload in this order)
+
+logo.png            as the Logo
+1 cover.png         Caption: Scan your soil. Know what to grow.
+                    For blind visitors: A phone showing a soil photo ready to scan, standing in a green field at sunrise, next to the words Scan your soil. Know what to grow.
+2 home.png          Caption: The home page, with example soils you can try.
+                    For blind visitors: The SoilSense home page with a loam sample and its pH, nitrogen, phosphorus and potassium.
+3 scan.png          Caption: Add a photo and start the scan.
+                    For blind visitors: The scan page with a soil photo, a Start the scan button and tips for a good photo.
+4 reading.png       Caption: Soil type, score, pH, nutrients and what to do next.
+                    For blind visitors: A reading for loam soil with a health score of 78 out of 100, nutrient bars, next steps and crops.
+5 history.png       Caption: Compare your readings over time.
+                    For blind visitors: The History page with a chart of four scores rising from 41 to 78, and saved soil photos below.

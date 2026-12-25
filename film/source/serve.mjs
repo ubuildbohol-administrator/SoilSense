@@ -1,0 +1,8 @@
+// Serves the film page and receives finished frames: GET /..., POST /frame?name=x (jpeg/png) or /raw (RGBA into ffmpeg).
+import http from 'http'; import fs from 'fs'; import path from 'path'; import {spawn} from 'child_process';
+const T={'.js':'text/javascript','.mjs':'text/javascript','.html':'text/html','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'}; let ff=null;
+http.createServer((q,s)=>{ const u=new URL(q.url,'http://x');
+ if(q.method==='POST'){ if(u.pathname==='/start'){ const {w,h,out,fps='60'}=Object.fromEntries(u.searchParams); ff=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${w}x${h}`,'-r',fps,'-i','-','-vf','vflip,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','h264_nvenc','-preset','p7','-tune','hq','-rc','vbr','-cq','14','-b:v','0','-maxrate','160M','-bufsize','200M','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',out],{stdio:['pipe','inherit','inherit']}); s.end('ok'); return; }
+  if(u.pathname==='/end'){ ff.on('close',c=>s.end(String(c))); ff.stdin.end(); return; }
+  const b=[]; q.on('data',d=>b.push(d)); q.on('end',()=>{ const d=Buffer.concat(b); if(u.pathname==='/raw'){ if(ff.stdin.write(d)) s.end('ok'); else ff.stdin.once('drain',()=>s.end('ok')); } else { fs.writeFileSync('out/'+u.searchParams.get('name'),d); s.end('ok'); } }); return; }
+ const f=path.join('.',decodeURIComponent(u.pathname)); fs.readFile(f,(e,d)=>{ if(e){s.statusCode=404;s.end();return;} s.setHeader('content-type',T[path.extname(f)]||'application/octet-stream'); s.end(d); }); }).listen(+process.argv[2]||8199,'127.0.0.1');

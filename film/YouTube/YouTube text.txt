@@ -1,0 +1,28 @@
+TITLE
+SoilSense: scan your soil, know what to grow
+
+DESCRIPTION
+What's underneath your garden? Take one photo and find out.
+
+SoilSense reads a photo of your soil with AI. It estimates the soil type, pH and nutrients, suggests crops that suit it, and tells you what to do next. Your past readings stay on your own device.
+
+Try it: https://soilsense-three.vercel.app
+
+The results are AI estimates from a photo, not lab results. For big decisions, get a proper soil test.
+
+What the film shows
+- The app screens come from SoilSense itself.
+- The soil reading and the scores are example data.
+- The whole film is one camera move, from a phone down through the ground and back up, and the music and sounds were made for it.
+
+More student projects: https://ubuild-eight.vercel.app
+
+#soil #gardening #motiongraphics
+
+TAGS
+SoilSense, soil analyzer, soil test, soil health, soil pH, NPK, soil types, loam clay sand peat, what to plant, crop recommendation, gardening, farming, agriculture, AI soil analysis, web app showreel, motion graphics, 3D animation
+
+SETTINGS
+Thumbnail: SoilSense thumbnail.jpg
+Category: Science & Technology
+Made for kids: No

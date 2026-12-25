@@ -1,4 +1,4 @@
-# Soil Health Analyzer
+# SoilSense
 
 Upload or take a photo of soil and get an AI estimate of its type, health score, pH, N-P-K levels, crops to try and ways to improve it. Readings are estimates, not lab results.
 
